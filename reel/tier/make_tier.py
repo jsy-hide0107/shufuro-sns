@@ -1,5 +1,5 @@
 """Tier표 숏폼 렌더러 (1080x1920, 30fps)
-사용: python3 make_tier.py episodes/xxx.json <work> [--stills]
+사용: python3 make_tier.py episodes/xxx.json <work> <sounds> [--audio-only]  |  episodes/xxx.json <work> --stills
   <work>/lines/<id>.wav 필요(gen_voice.py). --stills 는 장면별 정지화면 시트(<work>/sheet.jpg)만 만든다."""
 import sys, os, json, subprocess, wave, importlib.util
 import numpy as np
@@ -39,20 +39,28 @@ def seg(a):
         b.close()
     ff.stdin.close(); assert ff.wait() == 0; os.replace(tmp, f"{work}/seg{k}.mp4")
 
-def audio(ep, work, total):
+def load(snd, name, gain, start=0):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-i", f"{snd}/{name}.mp3", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(r, np.float32) * gain
+
+def audio(ep, work, total, snd):
+    """합성음은 쓰지 않는다. 음원은 fetch_sounds.py 로 받은 실제 녹음·작곡 음원."""
     n = int(total * SR); vo = np.zeros(n, np.float32); fx = np.zeros(n, np.float32)
     def put(buf, s, at):
         o = max(0, int(at * SR)); e = min(n, o + len(s)); buf[o:e] += s[:e - o]
     for L in ep["lines"]: put(vo, mp.wav(f"{work}/fast/{L['id']}.wav"), L["st"])
-    for it in ep["items"]:
-        a = ep["at"][it["name"]]; put(fx, mp.sfx("ding" if it.get("top") else "pop", SR) * (1 if it.get("top") else .7), a["st"] + .05)
-    prev = None
+    put(fx, load(snd, "question1", .35), .05); prev = None
     for L in ep["lines"]:
-        if prev and L["bg"] != prev: put(fx, mp.sfx("whoosh", SR) * .35, L["st"] - .1)
+        if prev and L["bg"] != prev and L["type"] == "item": put(fx, load(snd, "sceneswitch1", .3), L["st"] - .08)
         prev = L["bg"]
-    env = np.convolve((np.abs(vo) > .02).astype(np.float32), np.ones(SR // 4) / (SR // 4), "same")
-    bg = mp.lofi(n, SR, 100) * .26 * (1 - .5 * np.clip(env * 3, 0, 1)); bg[-SR // 2:] *= np.linspace(1, 0, SR // 2)
-    for name, mix in (("full", vo + fx * .8 + bg), ("nobgm", vo + fx * .8)):
+    for it in ep["items"]:
+        a = ep["at"][it["name"]]
+        if it.get("top"): put(fx, load(snd, "correct2", .5), a["st"] + a["du"] * .45)
+        else: put(fx, load(snd, "cursor2", .22), a["st"] + max(.7, a["du"] - .42) + .3)
+    env = np.convolve((np.abs(vo) > .02).astype(np.float32), np.ones(SR // 3) / (SR // 3), "same")
+    m = load(snd, "bgm", ep.get("bgm_gain", .34), ep.get("bgm_start", 12))[:n]; bg = np.zeros(n, np.float32); bg[:len(m)] = m
+    bg *= 1 - .35 * np.clip(env * 2, 0, 1); f = SR; bg[-f:] *= np.linspace(1, 0, f)
+    for name, mix in (("full", vo + fx + bg), ("nobgm", vo + fx)):
         mix = np.clip(mix / max(1, np.abs(mix).max() / .95), -1, 1)
         with wave.open(f"{work}/{name}.wav", "w") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
@@ -66,9 +74,10 @@ def main():
                 g.evaluate("t=>render(t)", t); g.screenshot(path=f"{work}/st{k:02d}.jpg", type="jpeg", quality=90); k += 1
             b.close()
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{work}/st%02d.jpg", "-vf", f"scale=360:-1,tile=6x{-(-k // 6)}", "-frames:v", "1", f"{work}/sheet.jpg"], check=True); return
-    N = int(total * FPS); h = N // 2
-    with ProcessPoolExecutor(2) as ex: list(ex.map(seg, [(ep, work, 0, 0, h), (ep, work, 1, h, N)]))
-    open(f"{work}/l.txt", "w").write("file seg0.mp4\nfile seg1.mp4\n"); audio(ep, work, N / FPS)
+    snd = sys.argv[3]; N = int(total * FPS); h = N // 2
+    if "--audio-only" not in sys.argv:
+      with ProcessPoolExecutor(2) as ex: list(ex.map(seg, [(ep, work, 0, 0, h), (ep, work, 1, h, N)]))
+    open(f"{work}/l.txt", "w").write("file seg0.mp4\nfile seg1.mp4\n"); audio(ep, work, N / FPS, snd)
     out = f"{HERE}/../../media/{ep['out']}"
     for name, suf in (("full", ""), ("nobgm", "_nobgm")):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-i", f"{work}/l.txt", "-i", f"{work}/{name}.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy",

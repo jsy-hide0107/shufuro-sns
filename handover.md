@@ -369,7 +369,8 @@ python3 episodes/epNN.py > episodes/epNN.json
 python3 gen_voice.py episodes/epNN.json <work> <목소리>
 python3 check_voice.py <work>
 python3 make_tier.py episodes/epNN.json <work> --stills   # sheet.jpg 확인
-python3 make_tier.py episodes/epNN.json <work>            # media/ 로 출력
+python3 fetch_sounds.py <sounds>                          # 실제 BGM·효과음(저장소에 올리지 말 것)
+python3 make_tier.py episodes/epNN.json <work> <sounds>   # media/ 로 출력 (--audio-only = 소리만 다시)
 ```
 - 설치: `pip install qwen-tts faster-whisper soundfile playwright`(Chrome /usr/bin/google-chrome)
 - 대본: 첫 화면에 완성된 대결 질문(누구나 아는 회사 2곳), 하위→상위, 1위 마지막, 뜻밖의 순위 1개, 마지막은 다음 편 예고 + 댓글. 45초 이내, 속도 1.7
@@ -380,3 +381,5 @@ python3 make_tier.py episodes/epNN.json <work>            # media/ 로 출력
 - 운영: TikTok 집중(2026-12-05 결정). Metricool은 TikTok 1건만 예약, AI 음성·이미지라 isAigc true
 - 남은 일: 14화 72시간 성적 비교(기준: 15초판 평균 142회, 우리 최고 976회), 15화 残業 Tier, 자동 작업에서 본인 목소리 사용 방법 확정
 - 알려진 한계: TikTok 시청 유지율은 Metricool에서 null, TikTok 영상 직접 열람 불가(검색·보도자료·discover 페이지로 확인)
+- 소리(2026-12-24 뽕수행님 피드백 "기존 건 AI 티 난다"): 합성 로파이·합성 효과음 금지. BGM = OpenTracks(旧DOVA)「2:23 AM」しゃろう, 효과음 = 効果音ラボ. 14화 v2부터 적용. BGM은 목소리보다 약 10dB 아래
+- TikTok 추천곡: Metricool 화면의 「Add music」에서 Top 100 곡을 영상에 붙일 수 있으나 **TikTok 비즈니스 계정 전용**이고 자동 게시여야 함. 지금 연결된 계정은 Metricool 저장 수가 비어 있어 개인 계정으로 추정. 커넥터(createScheduledPost)에는 곡 지정 칸이 없고 autoAddMusic은 사진 전용. 비즈니스로 바꾸면 화면에서 곡을 붙이고, 영상은 `_nobgm.mp4` 를 쓴다
