@@ -358,3 +358,25 @@
 - 예약: IG 릴스 12/21 19:30 (id 477888624, Go On/LAVLO 30, 커버 1200ms) / TikTok 12/21 20:00 (id 477888640, title 「有給も給料もあるBtoB企業3社【28卒】」). getScheduledPosts로 2건 PENDING 확인
 - 12월 Metricool 사용량(getScheduledPosts 기준, draft 제외): 9화 2 + 11화 2 + 12화 2 + 이번 2 = **8/20**
 - 판정 예정: 13화(연봉 훅 + 有給 테마) vs 12화(휴일)·11화(연봉)·9화(복지) — TikTok 조회·평균 시청 비교
+
+## 7-30. 2026-12-24 **기본 형식 교체: Tier표 (14화부터)** — 이 섹션이 7-29 이전의 형식 규칙보다 우선
+- 이유: 15초 3사 카드판이 12월 내내 TikTok 126~178회. 뽕수행님도 퀄리티·레퍼런스가 별로라고 피드백. `make_ep.py` 카드판은 새로 만들지 않는다
+- 순서: `research/reference_bank.md` 확인·새 레퍼런스 조사 → 주제 결정 → 숫자 원문 확인 → 대본 → 음성 → `--stills` 눈 확인 → 렌더
+- 도구 `reel/tier/`: `tier.html`(화면) `make_tier.py`(렌더) `gen_voice.py`(음성) `check_voice.py`(받아쓰기 검수), 회차는 `episodes/epNN_*.py > .json`
+```
+cd reel/tier
+python3 episodes/epNN.py > episodes/epNN.json
+python3 gen_voice.py episodes/epNN.json <work> <목소리>
+python3 check_voice.py <work>
+python3 make_tier.py episodes/epNN.json <work> --stills   # sheet.jpg 확인
+python3 make_tier.py episodes/epNN.json <work>            # media/ 로 출력
+```
+- 설치: `pip install qwen-tts faster-whisper soundfile playwright`(Chrome /usr/bin/google-chrome)
+- 대본: 첫 화면에 완성된 대결 질문(누구나 아는 회사 2곳), 하위→상위, 1위 마지막, 뜻밖의 순위 1개, 마지막은 다음 편 예고 + 댓글. 45초 이내, 속도 1.7
+- 발음: 숫자·회사명은 가나로 풀어 쓰면 정확(예: 「じゅうろくてん、ななにち」「みついぶっさん」). 받아쓰기에서 숫자가 틀리면 그 줄 wav 삭제 후 재생성
+- 목소리: 뽕수행님 녹음 원본·특징값은 **공개 저장소 금지**. 없으면 `preset:ono_anna`
+- 배경 사진: 티어마다 다른 고화질 세로 사진. Canva generate-image → 원본은 문서형 디자인(DAHekZQF7hA)에 insert_item image 후 PDF 내보내기 → `pdfimages`. Canva AI 크레딧이 모자라면 `reel/tier/img/`·`reel/photos_*` 재사용. 실존 인물·회사 건물로 오해할 그림은 금지
+- 14화 有給Tier: 출처는 `episodes/ep14_yukyu_tier.py` 맨 위. 상위 1000인 이상 기업 평균은 13.1일이라 "전국 평균 12.3일"이라고만 말할 것
+- 운영: TikTok 집중(2026-12-05 결정). Metricool은 TikTok 1건만 예약, AI 음성·이미지라 isAigc true
+- 남은 일: 14화 72시간 성적 비교(기준: 15초판 평균 142회, 우리 최고 976회), 15화 残業 Tier, 자동 작업에서 본인 목소리 사용 방법 확정
+- 알려진 한계: TikTok 시청 유지율은 Metricool에서 null, TikTok 영상 직접 열람 불가(검색·보도자료·discover 페이지로 확인)
