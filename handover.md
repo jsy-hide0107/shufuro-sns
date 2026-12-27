@@ -1,6 +1,6 @@
 # 슈프로 SNS 마케팅 — handover.md
 
-최종 업데이트: 2026-12-21
+최종 업데이트: 2026-12-28
 
 ## 1. 프로젝트 상태
 - 단계: **Phase 1 (정보로 팔로워 모으기) / 운영 Stage B (자동 예약, 2026-11-18 뽕수행님이 기획서에 직접 기재)**
@@ -383,3 +383,11 @@ python3 make_tier.py episodes/epNN.json <work> <sounds>   # media/ 로 출력 (-
 - 알려진 한계: TikTok 시청 유지율은 Metricool에서 null, TikTok 영상 직접 열람 불가(검색·보도자료·discover 페이지로 확인)
 - 소리(2026-12-24 뽕수행님 피드백 "기존 건 AI 티 난다"): 합성 로파이·합성 효과음 금지. BGM = OpenTracks(旧DOVA)「2:23 AM」しゃろう, 효과음 = 効果音ラボ. 14화 v2부터 적용. BGM은 목소리보다 약 10dB 아래
 - TikTok 추천곡: Metricool 화면의 「Add music」에서 Top 100 곡을 영상에 붙일 수 있으나 **TikTok 비즈니스 계정 전용**이고 자동 게시여야 함. 지금 연결된 계정은 Metricool 저장 수가 비어 있어 개인 계정으로 추정. 커넥터(createScheduledPost)에는 곡 지정 칸이 없고 autoAddMusic은 사진 전용. 비즈니스로 바꾸면 화면에서 곡을 붙이고, 영상은 `_nobgm.mp4` 를 쓴다
+
+## 7-31. 2026-12-28 유저와 같이 만드는 컨셉 + 수·토 시연 영상 추가
+- 기준 문서: `strategy/build_with_users.md` (순서, 표시 문구, 메일 캡처 가리는 규칙, 판단 기준)
+- 월·목은 지금처럼 7-30 의 Tier표. 수·토는 시연·개발 이야기 영상으로 새 작업이 맡는다
+- 사전 신청 페이지 공개: https://jsy-hide0107.github.io/shufuro-legal/join/ . 저장 권한은 확인했고, 공개 페이지에서 실제 신청 1건은 아직 시험 전
+- 12/30, 1/2 실행은 시연 영상 틀(`reel/demo/`)과 시안만 만들고 게시하지 않는다. 1/6 부터 게시
+- 미확인: 앱의 최신 브랜치(track-b/design-foundation, 12/26)에서 "어디가 다른지 고르면 ES를 고쳐 주는" 흐름은 찾지 못함. 실제 화면이 없으면 시안 표시를 한다
+- 미확인: TikTok 프로필에 링크를 넣을 수 있는지 (개인 계정, 팔로워 5명)
