@@ -387,7 +387,7 @@ python3 make_tier.py episodes/epNN.json <work> <sounds>   # media/ 로 출력 (-
 ## 7-31. 2026-12-28 유저와 같이 만드는 컨셉 + 수·토 시연 영상 추가
 - 기준 문서: `strategy/build_with_users.md` (순서, 표시 문구, 메일 캡처 가리는 규칙, 판단 기준)
 - 월·목은 지금처럼 7-30 의 Tier표. 수·토는 시연·개발 이야기 영상으로 새 작업이 맡는다
-- 사전 신청 페이지 공개: https://jsy-hide0107.github.io/shufuro-legal/join/ . 저장 권한은 확인했고, 공개 페이지에서 실제 신청 1건은 아직 시험 전
+- 사전 신청 페이지 공개: https://jsy-hide0107.github.io/shufuro-legal/join/ . 12/28 02:59 실제 신청 1건 저장 확인(시험용 `is_test`). 집계는 `is_test = false` 만
 - 12/30, 1/2 실행은 시연 영상 틀(`reel/demo/`)과 시안만 만들고 게시하지 않는다. 1/6 부터 게시
 - 미확인: 앱의 최신 브랜치(track-b/design-foundation, 12/26)에서 "어디가 다른지 고르면 ES를 고쳐 주는" 흐름은 찾지 못함. 실제 화면이 없으면 시안 표시를 한다
 - 미확인: TikTok 프로필에 링크를 넣을 수 있는지 (개인 계정, 팔로워 5명)
