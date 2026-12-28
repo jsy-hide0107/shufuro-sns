@@ -27,7 +27,7 @@ window.init=async(e)=>{E=e;st=document.getElementById('stage');
  for(const k in E.bg){const i=new Image();i.src=E.bg[k];document.getElementById('bg').append(i);BG[k]=i;await i.decode()}
  els.ttl=$(`<div class=abs id=ttl>${E.chip}</div>`);st.append(els.ttl);
  els.board=$(`<div class=abs id=board>${['S','A','B','C'].map(k=>`<div class=row><div class=lab style="background:${TC[k]}">${k}<small>${E.tiers[k]}</small></div></div>`).join('')}</div>`);st.append(els.board);
- for(const k of 'SABC'){const l=E.items.filter(i=>i.tier==k).sort((a,b)=>b.val-a.val);l.forEach((it,j)=>{it.x=36+142+10+j*254;it.y=830+'SABC'.indexOf(k)*158+10;it.el=$(`<div class=slot>${it.logo?`<img src="logos/${it.logo}">`:''}<div style="font-size:${Math.min(it.logo?24:33,216/it.name.length)}px">${it.name}</div><div class=d>${it.val.toFixed(1)}${E.unit}</div></div>`);st.append(it.el);
+ for(const k of 'SABC'){const l=E.items.filter(i=>i.tier==k).sort((a,b)=>E.asc?a.val-b.val:b.val-a.val);l.forEach((it,j)=>{it.x=36+142+10+j*254;it.y=830+'SABC'.indexOf(k)*158+10;it.el=$(`<div class=slot>${it.logo?`<img src="logos/${it.logo}">`:''}<div style="font-size:${Math.min(it.logo?24:33,216/it.name.length)}px">${it.name}</div><div class=d>${it.val.toFixed(1)}${E.unit}</div></div>`);st.append(it.el);
   it.card=$(logoCard(it,540,250,44));it.card.style.left='270px';it.card.style.top='262px';st.append(it.card)})}
  els.num=$('<div class=abs id=num></div>');st.append(els.num);els.cap=$('<div class=abs id=cap></div>');st.append(els.cap);els.src=$(`<div class=abs id=src>${E.source}</div>`);st.append(els.src);
  const [ha,hb]=E.hook.pair.map((n,i)=>({...E.items.find(x=>x.name==n),name:(E.hook.short||E.hook.pair)[i]}));
