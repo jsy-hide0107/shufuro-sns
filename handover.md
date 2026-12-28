@@ -418,4 +418,5 @@ python3 make_tier.py episodes/epNN.json <work> <sounds>   # media/ 로 출력 (-
 - tier.html: `asc:true` 면 같은 줄 안에서 값이 작은 순으로 놓는다(잔업처럼 적을수록 좋은 지표)
 - 12/27 Metricool 의 残業Tier draft(다른 세션 제작, id 487937256)는 손대지 않음 — 뽕수행님이 지울지 결정
 - 레퍼런스: `research/reference_bank.md` 12/28 절(就活の名人 YouTube 데이터, ユイカとヒロシ). 영상 미시청
+- 예약: Metricool id 489308218 (TikTok, 12/28 20:00, 공개, isAigc). 영상 `media/20261228_zangyo_tier.mp4` 44.9초. 이번 달 11건째(draft 포함)
 - 다음 후보: 12/31 福岡・大阪・名古屋 本社 Tier(이번 편 끝에서 예고), 이후 백로그 순서
