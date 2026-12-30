@@ -8,7 +8,7 @@ C = ["curl", "-sL", "-A", "Mozilla/5.0", "-m", "60"]; u = f"https://opentracks.c
 h = subprocess.run(C + ["-c", ck, "-b", ck, u], capture_output=True).stdout.decode("utf8", "ignore")
 tok = re.search(r'name="csrfmiddlewaretoken" value="([^"]+)', h)[1]
 subprocess.run(C + ["-c", ck, "-b", ck, "-e", u, "--data-urlencode", "csrfmiddlewaretoken=" + tok, "-d", "track=1", u, "-o", f"{out}/bgm.mp3"], check=True); os.remove(ck)
-for d, n in (("anime", "question1"), ("anime", "sceneswitch1"), ("anime", "roll-finish1"), ("anime", "correct2"), ("button", "cursor2")):
+for d, n in (("anime", "question1"), ("anime", "sceneswitch1"), ("anime", "roll-finish1"), ("anime", "correct2"), ("button", "cursor2"), ("machine", "keyboard-high-speed1")):
     b = f"https://soundeffect-lab.info/sound/{d}/"; time.sleep(1); subprocess.run(C + ["-e", b, f"{b}mp3/{n}.mp3", "-o", f"{out}/{n}.mp3"], check=True)
 for f in os.listdir(out):
     if f.endswith(".mp3"): print(f, subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{out}/{f}"], capture_output=True, text=True).stdout.strip() or "실패")

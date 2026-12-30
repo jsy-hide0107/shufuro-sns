@@ -1,0 +1,120 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=../tier/fonts/seed/700.css><link rel=stylesheet href=../tier/fonts/seed/800.css>
+<!-- 시연 영상 화면. window.init(ep) 뒤 window.render(t) 가 t초의 한 장면을 그린다(같은 t 는 항상 같은 그림).
+     안전 영역: 글자는 x 40~918, y 130~1536 안에만. 그 아래는 키보드·화면 여백이라 TikTok 버튼에 가려도 된다. -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK JP";color:#0F2747}
+.abs{position:absolute}.seed{font-family:"LINE Seed JP";font-weight:800}
+#bg{inset:0}
+#chips{left:40px;top:134px;display:flex;gap:12px;z-index:30}
+#chips span{font-family:"LINE Seed JP";font-weight:700;font-size:28px;line-height:1;padding:12px 18px 13px;border-radius:10px;background:#0F2747;color:#fff;white-space:nowrap}
+#chips #mock{background:#fff;color:#0F2747}
+#cap{left:40px;top:216px;width:878px;font-size:72px;line-height:1.3;letter-spacing:-.01em;z-index:30}
+#cap b{font-weight:800}
+/* 0초: 같은 질문이 점점 크게 */
+.echo{left:40px;background:#fff;color:#0F2747;font-weight:700;white-space:nowrap;border-radius:44px 44px 44px 10px;transform-origin:0 100%}
+.caret{display:inline-block;width:8px;border-radius:4px;background:#FF773D;vertical-align:-.14em;height:1.1em}
+/* 2초: 답이 글로 나타남 */
+#type{left:0;top:0;font-weight:700;color:#fff;font-size:88px;line-height:1.45;white-space:nowrap;transform-origin:0 0;z-index:12}
+#typeL{left:44px;top:700px;font-size:34px;font-weight:700;color:#9FB4DA}
+/* 앱 */
+#phone{left:36px;top:450px;width:914px;height:1560px;border-radius:92px;background:#0F2747;padding:14px;transform-origin:50% 0;z-index:10}
+#scr{position:relative;width:886px;height:1546px;border-radius:78px;background:#F2F2F7;overflow:hidden}
+.pg{position:absolute;inset:0;background:#F2F2F7}
+.nav{position:absolute;left:0;right:0;top:0;height:136px;background:#F2F2F7;border-bottom:2px solid #DCDCE2;text-align:center;padding-top:26px;z-index:3}
+.nav b{display:block;font-size:40px;line-height:1.2}.nav small{display:block;font-size:28px;line-height:1.3;color:#55617A;font-weight:500}
+#chat{position:absolute;left:0;top:136px;width:886px;height:744px;overflow:hidden}
+.m{position:absolute;font-size:52px;line-height:1.42;font-weight:500;white-space:nowrap}
+.m.me{right:34px;font-weight:700;background:#2F6CF6;color:#fff;border-radius:44px 44px 12px 44px;padding:26px 40px 30px;transform-origin:100% 100%}
+.m.q{left:34px;transform-origin:0 100%}
+.m.q .n{font-size:28px;line-height:1.3;color:#55617A;margin:0 0 8px 10px}
+.m.q .b{background:#fff;border:2px solid #E1E4EC;border-radius:44px 44px 44px 12px;padding:26px 40px 30px;font-weight:700}
+.ref{display:inline-block;font-size:32px;line-height:1;font-weight:700;background:#FFD83D;color:#0F2747;border-radius:8px;padding:9px 14px 11px;margin-bottom:12px}
+m{background:linear-gradient(#FFD83D,#FFD83D) 0 100%/0 12px no-repeat;padding-bottom:6px}
+#ghost{white-space:nowrap;font-weight:700;font-size:32px;line-height:1;background:#FFD83D;color:#0F2747;border-radius:8px;padding:9px 14px 11px;transform-origin:0 0;z-index:14}
+#bar{position:absolute;left:0;right:0;top:880px;height:150px;background:#F2F2F7;border-top:2px solid #DCDCE2;padding:20px 28px;z-index:3}
+#inp{height:108px;border-radius:32px;background:#fff;border:2px solid #C9D0DE;display:flex;align-items:center;padding:0 30px;font-size:44px;white-space:nowrap;overflow:hidden}
+#inp i{font-style:normal;margin-left:auto;font-size:32px;color:#55617A;font-weight:500}
+#kb{position:absolute;left:0;right:0;top:1030px;height:520px;background:#D3D6DD;padding:16px 14px;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:112px;gap:12px;z-index:3}
+#kb span{background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:42px}#kb .g{background:#B4B9C4;font-size:28px}
+#hole{border-radius:56px;box-shadow:0 0 0 3000px #081226;z-index:20}
+/* 끝난 뒤 */
+.card{position:absolute;left:34px;right:34px;background:#fff;border:2px solid #E1E4EC;border-radius:36px;padding:34px 40px}
+.card h4{font-size:32px;line-height:1.3;font-weight:700;color:#55617A;margin-bottom:10px}
+.card p{font-size:46px;line-height:1.4;font-weight:500}
+#fix{border:4px solid #2F6CF6}#fix h4{color:#234FC0}#fix p{font-size:74px;font-weight:700;line-height:1.36;letter-spacing:-.01em}
+#fix div{margin-top:24px;padding-top:22px;border-top:2px solid #E1E4EC;font-size:34px;line-height:1.5;color:#55617A;font-weight:500}#fix div b{color:#0F2747}
+#btn{position:absolute;left:34px;right:34px;height:116px;border-radius:32px;background:#2F6CF6;color:#fff;font-size:42px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#wm{left:40px;top:214px;width:220px;z-index:30}#sub{left:40px;top:590px;font-size:36px;font-family:"LINE Seed JP";font-weight:700;color:#0F2747;z-index:30}
+</style><body>
+<div class=abs id=bg></div>
+<div id=hook></div>
+<div class=abs id=typeL>わたしの答え</div><div class=abs id=type></div>
+<div class=abs id=phone><div id=scr>
+ <div class=pg id=p1><div class=nav><b class=ti></b><small class=su></small></div><div id=chat></div><div id=bar><div id=inp></div></div><div id=kb></div></div>
+ <div class=pg id=p2><div class=nav><b>振り返り</b><small class=su></small></div><div class=card id=good style="top:168px"></div><div class=card id=fix style="top:384px"></div><div id=btn style="top:894px"></div></div>
+</div></div>
+<div class=abs id=ghost></div><div class=abs id=hole></div>
+<div class=abs id=chips><span id=pr></span><span id=mock>開発中の画面イメージ</span></div>
+<div class="abs seed" id=cap></div><img class=abs id=wm src=wordmark.png><div class=abs id=sub></div>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),out=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},mix=(a,b,p)=>a+(b-a)*p
+const back=x=>{x=cl(x);const c=1.3;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
+const rgb=(a,b,p)=>'rgb('+a.map((v,i)=>Math.round(mix(v,b[i],p)))+')'
+const DARK=[11,24,48],LIGHT=[221,232,255],CH={x:50,y:600,w:886,h:744},GAP=30
+let E,L={},M=[],S={}
+const first=s=>E.lines.find(l=>l.scene===s),caret=(t,on)=>`<span class=caret style="opacity:${on||(t%1)<.55?1:0}"></span>`
+window.init=async e=>{E=e;E.lines.forEach((l,i)=>{L[l.id]=l;l.end=E.lines[i+1]?E.lines[i+1].st:E.total})
+ for(const s of ['hook','type','chat','stuck','result','cta'])S[s]=first(s)?first(s).st:1e9
+ $('pr').textContent=E.pr;document.querySelectorAll('.ti').forEach(x=>x.textContent=E.app.title);document.querySelectorAll('.su').forEach(x=>x.textContent=E.app.sub)
+ if(first('hook')){const w=first('hook').word;$('hook').innerHTML=[[58,560],[86,700],[124,896]].map(([f,y])=>`<div class="abs echo" style="top:${y}px;font-size:${f}px;line-height:1.2;padding:${f*.3}px ${f*.48}px ${f*.36}px">${w}</div>`).join('')+'<div class=abs id=hc style="left:44px;top:1236px;font-size:88px;line-height:1.45"></div><div class=abs style="left:44px;top:1176px;font-size:34px;font-weight:700;color:#9FB4DA">わたしの答え</div>'}
+ $('kb').innerHTML=['→','あ','か','さ','⌫','↺','た','な','は','空白','ABC','ま','や','ら','改行','☺','゛゜','わ','、。',''].map((k,i)=>`<span class="${i%5==0||i%5==4?'g':''}">${k}</span>`).join('')
+ for(const c of E.chat||[]){const d=document.createElement('div');d.className='m '+c.who
+  d.innerHTML=c.who==='me'?c.text:`<div class=n>面接官</div><div class=b><span class=ref></span><br>${c.text}</div>`
+  $('chat').append(d);const o={...c,el:d,t:L[c.line].st+c.at,mt:c.mark!=null?L[c.line].st+c.mark:null,mk:d.querySelector('m')};M.push(o)
+  if(c.who==='q'){const p=M[M.length-2];o.from=p;o.ref=d.querySelector('.ref');o.ref.textContent=p.mk.textContent}}
+ if(E.result){const r=E.result;$('good').innerHTML=`<h4>できたこと</h4><p>${r.good}</p>`;$('fix').innerHTML=`<h4>次に直す一つ</h4><p>${r.fix}</p><div><b>「${r.quote}」</b><br>あなたの答え：0文字</div>`;$('btn').textContent=r.button}
+ $('sub').textContent=E.sub||''
+ await document.fonts.ready;await Promise.all([$('wm').decode(),...['700 40px "LINE Seed JP"','800 40px "LINE Seed JP"'].map(f=>document.fonts.load(f,E.pr+E.lines.map(l=>l.cap).join('')+(E.sub||'')+'開発中の画面イメージ'))])
+ for(const m of M){m.h=m.el.offsetHeight;m.w=m.el.offsetWidth}
+ // 넘침 검사: 말풍선과 자막이 안전 영역 밖이면 바로 알린다
+ for(const m of M)if(m.w>800)console.log('넘침',m.text,m.w)
+ render(0)}
+const slot=(i,t)=>{let y=CH.h-26;for(let j=M.length-1;j>=i;j--)y-=(M[j].h+(j>i||1?GAP:0))*io((t-M[j].t)/.32)*(j>i?1:0)+(j===i?M[j].h:0);return y}
+window.render=t=>{
+ const cur=E.lines.filter(l=>l.st<=t+1e-6).pop()||E.lines[0],k=t-cur.st
+ const toL=io((t-S.chat+.12)/.45),stuck=io((t-S.stuck)/.35)*(1-io((t-S.result)/.2)),cta=io((t-S.cta)/.5),dark=toL<.5||stuck>.5
+ $('bg').style.background=rgb(DARK,LIGHT,toL)
+ // 자막
+ const c=$('cap');c.innerHTML=cur.cap;const ci=cur===E.lines[0]?1:out((k-(cur.scene==='cta'?.32:0))/.22);c.style.opacity=ci;c.style.transform=`translateY(${(1-ci)*22}px)`;c.style.color=dark?'#fff':'#0F2747'
+ c.querySelectorAll('b').forEach(b=>b.style.color=dark?'#FFD83D':'#2F6CF6')
+ c.style.top=cur.scene==='cta'?'326px':'216px';c.style.fontSize=cur.scene==='cta'?'96px':'72px'
+ $('mock').style.display=E.mock&&t>=S.chat-.12?'':'none'
+ $('wm').style.opacity=$('sub').style.opacity=out((t-S.cta-.32)/.22)
+ // 훅: 같은 질문이 세 번, 마지막에 굳는다
+ const H=first('hook');$('hook').style.display=t<S.type?'':'none'
+ if(H&&t<S.type){const at=[-1,-1,H.du*.42],fz=io((t-H.du*.72)/.25);const p3=cl((t-at[2])/.2);[...document.querySelectorAll('.echo')].forEach((d,i)=>{const p=i<2?1:back((t-at[i])/.22);d.style.opacity=cl(p*3)*mix([.3,mix(1,.55,p3),1][i],[.12,.2,.42][i],fz);d.style.transform=`scale(${mix(.7,1,p)})`})
+  $('hc').innerHTML=caret(t,t<.3)}
+ // 답을 쓴다 → 말풍선으로 들어간다
+ const T=first('type'),ty=$('type');ty.style.display=$('typeL').style.display=T&&t>=S.type&&t<S.chat+.36?'':'none'
+ if(T&&t>=S.type){const all=T.text.join('\n'),n=Math.round(cl((t-S.type-.12)/(T.end-S.type-.95))*all.length),p=io((t-S.chat+.12)/.45),m=M[0],up=mix(1236,760,io((t-S.type)/.4))
+  ty.innerHTML=all.slice(0,n).replace('\n','<br>')+(p>0?'':caret(t,n<all.length))
+  const bx=CH.x+CH.w-34-m.w+40,by=CH.y+slot(0,t)+26,s=mix(1,52/88,p);ty.style.transform=`translate(${mix(44,bx,p)}px,${mix(up,by,p)}px) scale(${s})`;const bl=`rgba(47,108,246,${cl(p*1.6)})`;ty.style.background=bl;ty.style.boxShadow=`0 0 0 ${44*p}px ${bl}`;ty.style.borderRadius=20*p+'px';$('typeL').style.opacity=1-p*2;$('typeL').style.top=up-60+'px'}
+ // 폰
+ const ph=$('phone'),rise=out((t-S.chat+.12)/.5);ph.style.display=t>=S.chat-.12?'':'none'
+ ph.style.transform=`translate(${mix(0,-0,cta)}px,${mix(1500,0,rise)+cta*230}px) scale(${mix(1,.8,cta)})`
+ // 대화
+ let ghost=0;M.forEach((m,i)=>{const p=i===0&&T?(t>=S.chat+.33?1:0):out((t-m.t-(m.who==='q'?.16:.06))/.26);m.el.style.opacity=i===0&&T?p:cl(p*2);m.y=slot(i,t);m.el.style.top=m.y+'px';m.el.style.transform=i===0?'':`scale(${mix(.9,1,p)})`
+  if(m.mk&&m.mt!=null)m.mk.style.backgroundSize=`${io((t-m.mt)/.4)*100}% 12px`
+  if(m.from){m.ref.style.opacity=t>=m.t+.3?1:0;const g=io((t-m.t+.22)/.52);if(t>=m.t-.22&&t<m.t+.3){ghost=1;const a=m.from,mr=a.mk,ax=CH.x+CH.w-34-a.w+mr.offsetLeft,ay=CH.y+a.y+mr.offsetTop,bxx=CH.x+34+m.ref.offsetLeft+2,byy=CH.y+m.y+m.ref.offsetTop;$('ghost').textContent=mr.textContent;$('ghost').style.transform=`translate(${mix(ax-14,bxx,g)}px,${mix(ay+6,byy,g)-Math.sin(g*Math.PI)*30}px) scale(${mix(1.55,1,g)})`}}})
+ $('ghost').style.display=ghost&&t<S.stuck?'':'none'
+ // 입력창: 다음 답을 친 뒤 보낸다. 막히는 순간에는 커서만 깜빡인다
+ const nx=M.find(m=>m.who==='me'&&m.t>t&&m!==M[0]&&t>=m.t-.85);let s='';if(nx){const all=nx.el.textContent;s=all.slice(0,Math.ceil(cl((t-nx.t+.85)/.7)*all.length))}
+ $('inp').innerHTML=s+caret(t-(t>=S.stuck?S.stuck:0),!!nx)+`<i>${s.length}文字</i>`
+ // 어둡게: 마지막 질문과 빈 입력창만 남긴다
+ const q=M[M.length-1],h=$('hole');h.style.display=stuck>0?'':'none';if(q){const y0=CH.y+q.y-14;h.style.cssText+=`;left:${50}px;top:${y0}px;width:886px;height:${1494-y0}px;opacity:${stuck*.86}`}
+ // 결과 화면으로 넘어간다
+ const r=io((t-S.result-.14)/.36);$('p2').style.transform=`translateX(${(1-r)*886}px)`;$('p1').style.transform=`translateX(${-r*260}px)`
+ const rr=t-S.result;$('good').style.opacity=out((rr-.2)/.25);const f=out((rr-.75)/.3);$('fix').style.opacity=f;$('fix').style.transform=`scale(${mix(.95,1,f)})`;$('btn').style.opacity=out((rr-1.3)/.3)
+}
+</script>

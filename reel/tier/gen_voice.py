@@ -6,7 +6,7 @@ import numpy as np, torch, soundfile as sf
 from huggingface_hub import snapshot_download
 from qwen_tts import Qwen3TTSModel, VoiceClonePromptItem
 ep, work, voice = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
-os.makedirs(f"{work}/lines", exist_ok=True); torch.manual_seed(7)
+os.makedirs(f"{work}/lines", exist_ok=True); torch.manual_seed(int(os.environ.get("SEED", 7)))  # 받아쓰기 앞에 「ふぅ」「えー」 같은 숨소리가 붙으면 그 줄만 지우고 SEED 를 바꿔 다시
 PRE = voice.split(":")[1] if voice.startswith("preset:") else None
 m = Qwen3TTSModel.from_pretrained(snapshot_download("Qwen/Qwen3-TTS-12Hz-0.6B-" + ("CustomVoice" if PRE else "Base")), device_map="cpu", dtype=torch.float32)
 if PRE: P = None
