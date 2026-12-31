@@ -22,12 +22,12 @@ const $=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.first
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),out=x=>1-Math.pow(1-cl(x),3),back=x=>{x=cl(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
 const TC={S:'#ff5a1f',A:'#f2a900',B:'#2f6bea',C:'#5b6b8c'}
 let E,BG={},st,slots={},els={};
-const logoCard=(it,w,h,fs)=>`<div class="abs logo" style="width:${w}px;height:${h}px">${it.logo?`<img src="logos/${it.logo}" style="max-width:${w*.72}px;height:${h*.5}px;margin-bottom:${h*.05}px">`:''}<div style="font-size:${it.logo?fs:Math.min(fs*1.35,w*.86/it.name.length)}px;white-space:nowrap">${it.name}</div></div>`
+const logoCard=(it,w,h,fs)=>`<div class="abs logo" style="width:${w}px;height:${h}px">${it.logo?`<img src="logos/${it.logo}" style="max-width:${w*.72}px;height:${h*.5}px;margin-bottom:${h*.05}px">`:''}${it.sub?`<div style="font-size:${fs*.62}px;color:#5b6b8c;margin-bottom:${h*.03}px">${it.sub}</div>`:''}<div style="font-size:${it.logo?fs:Math.min(fs*1.35,w*.86/it.name.length)}px;white-space:nowrap">${it.name}</div></div>`
 window.init=async(e)=>{E=e;st=document.getElementById('stage');
  for(const k in E.bg){const i=new Image();i.src=E.bg[k];document.getElementById('bg').append(i);BG[k]=i;await i.decode()}
  els.ttl=$(`<div class=abs id=ttl>${E.chip}</div>`);st.append(els.ttl);
  els.board=$(`<div class=abs id=board>${['S','A','B','C'].map(k=>`<div class=row><div class=lab style="background:${TC[k]}">${k}<small>${E.tiers[k]}</small></div></div>`).join('')}</div>`);st.append(els.board);
- for(const k of 'SABC'){const l=E.items.filter(i=>i.tier==k).sort((a,b)=>E.asc?a.val-b.val:b.val-a.val);l.forEach((it,j)=>{it.x=36+142+10+j*254;it.y=830+'SABC'.indexOf(k)*158+10;it.el=$(`<div class=slot>${it.logo?`<img src="logos/${it.logo}">`:''}<div style="font-size:${Math.min(it.logo?24:33,216/it.name.length)}px">${it.name}</div><div class=d>${it.val.toFixed(1)}${E.unit}</div></div>`);st.append(it.el);
+ for(const k of 'SABC'){const l=E.items.filter(i=>i.tier==k).sort((a,b)=>E.asc?a.val-b.val:b.val-a.val);l.forEach((it,j)=>{it.x=36+142+10+j*254;it.y=830+'SABC'.indexOf(k)*158+10;it.el=$(`<div class=slot>${it.logo?`<img src="logos/${it.logo}">`:''}${it.sub?`<div style="font-size:21px;color:#5b6b8c;margin-bottom:3px">${it.sub}</div>`:''}<div style="font-size:${Math.min(it.logo?24:33,216/it.name.length)}px">${it.name}</div><div class=d>${it.val.toFixed(1)}${E.unit}</div></div>`);st.append(it.el);
   it.card=$(logoCard(it,540,250,44));it.card.style.left='270px';it.card.style.top='262px';st.append(it.card)})}
  els.num=$('<div class=abs id=num></div>');st.append(els.num);els.cap=$('<div class=abs id=cap></div>');st.append(els.cap);els.src=$(`<div class=abs id=src>${E.source}</div>`);st.append(els.src);
  const [ha,hb]=E.hook.pair.map((n,i)=>({...E.items.find(x=>x.name==n),name:(E.hook.short||E.hook.pair)[i]}));
